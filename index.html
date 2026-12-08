@@ -33,7 +33,8 @@
 // 게임 파일은 따로 받아요 (화면은 바로 뜨고, 받는 동안 비밀번호를 쳐 둘 수 있어요). 한 번 받으면 폰에 보관해 다음엔 바로 열려요.
 // 게임 = 코드(g-*.bin, 업데이트마다 바뀜) + 그림 묶음(a-*.bin, 내용이 같으면 이름도 같음). 업데이트 뒤엔 바뀐 파일만 다시 받아요.
 // 예전엔 그림까지 한 파일이라 업데이트마다 8MB 를 통째로 다시 받았어요 (NIX 2026-11-17 "로그인할 때마다 다운로드").
-var G="g-ab384c2334cf.bin",SIZE=2490084,ITER=1000000,ART=[["a-art-0-30b1e5f665df.bin",778943],["a-art-1-461e7868ca76.bin",519093],["a-art-2-ce18a3f92192.bin",274080],["a-art-3-63d6326831fe.bin",613033],["a-art-4-c0a2fe53cfac.bin",1923070],["a-art-5-3baa8a473b95.bin",3167626],["a-art-6-e50c5edabbdb.bin",496159],["a-art-7-eaf20fc86ff7.bin",509350]],CACHE='nv-play';
+window.__nvLock={lock:performance.now()}; // ⏱ 켜는 데 걸린 시간 (게임의 src/render/bootTimes.ts 가 읽어요)
+var G="g-fff37dfed455.bin",SIZE=2491678,ITER=1000000,ART=[["a-art-0-30b1e5f665df.bin",778943],["a-art-1-461e7868ca76.bin",519093],["a-art-2-ce18a3f92192.bin",274080],["a-art-3-63d6326831fe.bin",613033],["a-art-4-c0a2fe53cfac.bin",1923070],["a-art-5-3baa8a473b95.bin",3167626],["a-art-6-e50c5edabbdb.bin",496159],["a-art-7-eaf20fc86ff7.bin",509350]],CACHE='nv-play';
 var FILES=[{n:G,size:SIZE}].concat(ART.map(function(a){return {n:a[0],size:a[1]};}));
 var msg=document.getElementById('msg'),fill=document.getElementById('fill'),sub=document.getElementById('sub');
 function say(t,err){msg.style.color=err?'#d33':'#5a3d4c';msg.textContent=t;}
@@ -93,7 +94,7 @@ var data=new Promise(function(done){
       // 예전 방식(한 파일) 보관함이 남아 있거나 아무것도 없으면 처음 받기, 일부만 없으면 업데이트 받기
       firstTime=miss.length===FILES.length;needBytes=0;gotBytes=0;for(i=0;i<miss.length;i++)needBytes+=FILES[miss[i]].size;
       if(miss.length){showDownload();for(i=0;i<miss.length;i++){var f=FILES[miss[i]];got[miss[i]]=await download(f,pc);await toCache(c,f,got[miss[i]]);}}
-      ready=true;setBar(1);sub.textContent='';
+      ready=true;setBar(1);sub.textContent='';window.__nvLock.got=performance.now();
       tidy(c,pc);
       done(got);
     }
@@ -150,6 +151,7 @@ async function enter(pw,remember){
     }
     say('여는 중이에요…');
     var html=await withArt(await inflate(plain),rawK,bins);
+    window.__nvLock.open=performance.now();
     document.open();document.write(html);document.close();
   }catch(e){busy=false;if(e&&e.message!=='old'&&ready)say('문제가 생겼어요. 새로 고침해 주세요',true);}
 }
